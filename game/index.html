@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f38">
+  <title>Verdant Glasshouse — First Light Hunt</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-kicker">A CHROMATIC BOTANICAL HUNT</span>
+        <h1>VERDANT GLASSHOUSE</h1>
+      </div>
+      <div class="chapter-lockup" aria-label="Current chapter">
+        <span class="chapter-name" id="chapter-name">FIRST LIGHT</span>
+        <span class="chapter-step" id="chapter-step">CHAPTER I OF III</span>
+      </div>
+      <div class="score-lockup" aria-label="Score and streak">
+        <div><span class="stat-label">SCORE</span><strong id="score-value">0000</strong></div>
+        <div><span class="stat-label">STREAK</span><strong id="streak-value">×0</strong></div>
+      </div>
+    </header>
+
+    <section class="status-bar" aria-label="Game status">
+      <div class="remaining-card">
+        <span class="remaining-number" id="remaining-count">7</span>
+        <span class="remaining-label">REMAIN</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-copy">
+          <span class="eyebrow">COMPARE THE TWO VIEWS</span>
+          <strong id="scene-title">The Propagation House</strong>
+        </div>
+        <div class="progress-pips" id="progress-pips" aria-label="Difference progress"></div>
+      </div>
+      <div class="timer-card">
+        <div class="timer-copy">
+          <span class="stat-label">LIGHT LEFT</span>
+          <strong id="timer-value">01:35</strong>
+        </div>
+        <div class="timer-track" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="panel-grid" aria-label="Two views of the glasshouse">
+      <article class="panel-card">
+        <header class="panel-heading">
+          <span class="panel-letter">A</span>
+          <span><strong>THE GLASSHOUSE</strong><small>REFERENCE VIEW</small></span>
+          <span class="panel-status" id="panel-status-a">STUDY</span>
+        </header>
+        <canvas id="scene-a" width="640" height="440" aria-label="Glasshouse view A"></canvas>
+      </article>
+      <article class="panel-card">
+        <header class="panel-heading">
+          <span class="panel-letter">B</span>
+          <span><strong>THE GLASSHOUSE</strong><small>COMPARISON VIEW</small></span>
+          <span class="panel-status" id="panel-status-b">STUDY</span>
+        </header>
+        <canvas id="scene-b" width="640" height="440" aria-label="Glasshouse view B"></canvas>
+      </article>
+    </main>
+
+    <footer class="control-bar">
+      <div class="control-group" aria-label="Game controls">
+        <button class="action-button hint-button" id="hint-button" type="button">
+          <span class="button-symbol">H</span><span>HINT</span><small id="hint-count">3 LEFT</small>
+        </button>
+        <button class="action-button" id="pause-button" type="button">
+          <span class="button-symbol">P</span><span>PAUSE</span><small>SPACE SAFE</small>
+        </button>
+        <button class="action-button" id="restart-button" type="button">
+          <span class="button-symbol">R</span><span>RESTART</span><small>CHAPTER</small>
+        </button>
+      </div>
+      <div class="instruction-strip">
+        <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> CROSSHAIR</span>
+        <span><kbd>ENTER</kbd> MARK</span>
+        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> CHAPTER</span>
+      </div>
+      <div class="feedback-strip" id="feedback-strip" aria-live="polite">Find the quiet changes.</div>
+    </footer>
+
+    <div class="game-overlay" id="game-overlay" hidden>
+      <div class="overlay-card">
+        <span class="overlay-eyebrow" id="overlay-eyebrow">CHAPTER COMPLETE</span>
+        <h2 id="overlay-title">THE HOUSE GLOWS</h2>
+        <p id="overlay-copy">Every living detail is accounted for.</p>
+        <div class="overlay-stats" id="overlay-stats"></div>
+        <button class="primary-button" id="overlay-button" type="button">CONTINUE</button>
+        <small>Press Enter to continue</small>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
