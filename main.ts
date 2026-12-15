@@ -43,9 +43,14 @@ function copyPlainTree(source, destination) {
   }
 }
 
-rmSync(outputRoot, { recursive: true, force: true });
-mkdirSync(outputRoot, { recursive: true, mode: 0o755 });
-chmodSync(outputRoot, 0o755);
+function clearOutputContents(root) {
+  mkdirSync(root, { recursive: true });
+  for (const entry of readdirSync(root)) {
+    rmSync(join(root, entry), { recursive: true, force: true });
+  }
+}
+
+clearOutputContents(outputRoot);
 
 copyPlainTree(join(repoRoot, 'game'), join(outputRoot, 'game'));
 copyPlainTree(join(repoRoot, 'screenshots'), join(outputRoot, 'screenshots'));

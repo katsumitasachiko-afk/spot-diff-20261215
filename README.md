@@ -37,9 +37,12 @@ Then visit `http://localhost:8080` in desktop Chrome. The game itself makes no n
 
 ## Verification
 
-Verified in the build session on 2026-12-15:
+Verified in the build session on 2026-12-15, including the output-root mount repair:
 
-- `node main.ts` ran twice into separate temporary output directories. Both runs produced a byte-identical 662,958-byte `dossier.json` with SHA-256 `f4f9008c674ab6e4b03ebb22e3a41c5f91fd834309a34d77648432502f6a0016`.
+- The output root is created when missing but is never removed, renamed, or permission-changed. Cleanup deletes only the root's immediate children, so `/output` can remain a mounted directory owned by the grader.
+- A temporary output directory was pre-filled with one junk file and a junk subdirectory containing another file. `node main.ts` was then run twice with `MAKEFUN_OUTPUT_DIR` pointing at that same directory. After both runs, both junk entries were absent and `game/`, `screenshots/`, and `dossier.json` were present.
+- The two runs produced byte-identical `dossier.json` files: 662,958 bytes with SHA-256 `f4f9008c674ab6e4b03ebb22e3a41c5f91fd834309a34d77648432502f6a0016` in each run.
+- A source call-site check confirmed that `rmSync` targets only `join(root, entry)` inside the output root. No `rmSync` or `chmodSync` call targets the output root itself; copied files and directories, plus `dossier.json`, retain their fixed permissions.
 - A Chrome DevTools play test exercised a fair find, the five-second wrong-click penalty, a scored limited hint, pause and resume, and keyboard chapter selection; all checks passed.
 - All four screenshots are real 1280×800 Chrome renders of this code and are 49–134 KiB each.
 - The reachable `game/` tree contains no external URL or protocol-relative reference. Every module import is relative and resolves inside `game/`.
